@@ -59,4 +59,4 @@ checkClick() {
 ```
 ## Återstår
 + Vi behöver även få tillbaka user_id tillsammans med user_type, vilket ska läggas till i backend. Då behöver användarens ID sparas på lämpligt ställe (t ex i httpService för enkel tillgång) i samband med inloggning.
-+ Vi har fel användarnamn i databasen så det går inte att logga in, har lagt en issue på det. Har därför inte kunnat testa om något av detta fungerar!
++ Backend returnerar att användaren inte är inloggad trots inloggning, Lowe kollar på det.
