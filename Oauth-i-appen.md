@@ -33,7 +33,7 @@ checkClick() {
 ```
 checkUser() {
     const checkUrl = this.baseUrl + "auth/github/check-usertype";
-    return this.http.get<any>(checkUrl);
+    return this.http.get<any>(checkUrl, { withCredentials: true });
   }
 ```
 Om användaren är behörig emittas det till `app.component.ts`, som styr med variabeln `auth` om startsidans html ska visa inloggningsskärm eller släppa in användaren.
@@ -59,4 +59,3 @@ checkClick() {
 ```
 ## Återstår
 + Vi behöver även få tillbaka user_id tillsammans med user_type, vilket ska läggas till i backend. Då behöver användarens ID sparas på lämpligt ställe (t ex i httpService för enkel tillgång) i samband med inloggning.
-+ Backend returnerar att användaren inte är inloggad trots inloggning, Lowe kollar på det.
