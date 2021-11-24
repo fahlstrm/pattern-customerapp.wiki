@@ -17,6 +17,7 @@ githubRedirect() {
     return this.http.get<any>(redirectUrl);
   }
 ```
+(För admin: `/auth/github/redirect/admin`)
 
 När användaren har klickat på knappen byts den till en progress spinner och en ny knapp att klicka på när inloggning är klar hos GitHub. Den anropar checkClick som kontrollerar användarens status.
 
@@ -51,7 +52,7 @@ ngOnInit() {
 checkClick() {
   this.httpService.checkUser()
   .subscribe((res) => {
-    if (res.user_type == "user") {
+    if (res.user_type == "customer") {
       this.auth = true;
     }
   });
