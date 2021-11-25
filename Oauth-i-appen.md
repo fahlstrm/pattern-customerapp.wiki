@@ -27,7 +27,7 @@ checkClick() {
     .subscribe((res) => {
       if (res.user_type == "customer") {
         this.loginEvent.emit("clicked");
-        (Här kan setUser användas)
+        (Här kan setUser användas med res.id)
       }
     });
   }
@@ -55,7 +55,7 @@ checkClick() {
   .subscribe((res) => {
     if (res.user_type == "customer") {
       this.auth = true;
-      (Här kan setUser användas)
+      (Här kan setUser användas med res.id)
     }
   });
 }
