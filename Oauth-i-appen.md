@@ -25,8 +25,9 @@ När användaren har klickat på knappen byts den till en progress spinner och e
 checkClick() {
     this.httpService.checkUser()
     .subscribe((res) => {
-      if (res.user_type == "user") {
+      if (res.user_type == "customer") {
         this.loginEvent.emit("clicked");
+        (Här kan setUser användas)
       }
     });
   }
@@ -54,9 +55,25 @@ checkClick() {
   .subscribe((res) => {
     if (res.user_type == "customer") {
       this.auth = true;
+      (Här kan setUser användas)
     }
   });
 }
 ```
-## Återstår
-+ Vi behöver även få tillbaka user_id tillsammans med user_type, vilket ska läggas till i backend. Då behöver användarens ID sparas på lämpligt ställe (t ex i httpService för enkel tillgång) i samband med inloggning.
+## Hantera customer_id
+Jag sätter user id i en variabel i httpService så att den bor där, redo att skickas med i alla requests.
+Funktion som kan användas för att sätta den:
+```
+setUser(user: number) {
+  this.user = user;
+}
+```
+Sedan använder jag this.user direkt från httpService i requests, t ex:
+```
+putStart(id: number) {
+    const scooterUrl = this.baseUrl + "scooters/" + id;
+    let data = {
+      "customer_id": this.user
+    }
+    return this.http.put<any>(scooterUrl, data)
+```
